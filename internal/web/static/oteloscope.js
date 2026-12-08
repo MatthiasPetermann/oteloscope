@@ -26,7 +26,6 @@ document.addEventListener('htmx:config:request', e => {
 window.ledOk = () => live && !document.hidden;
 window.railOk = () => window.ledOk() && (document.documentElement.classList.contains("tv") || matchMedia("(min-width:2200px)").matches);
 window.pollOk = () => {
-  if (tl.on) return false;
   if (!live || dragging || cf || document.hidden || !$('#pal').hidden) return false;
   if ($('#view details[open]') || ['INPUT', 'SELECT'].includes(document.activeElement?.tagName)) return false;
   return !$('#view .brush .plot:hover, #view .heat .plot:hover');
