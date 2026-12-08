@@ -1,0 +1,10 @@
+{{define "search"}}<div class="heading"><div><div class="tags"><span class="tag sys">FND</span><span class="tag">Full-text</span></div><h1>Search</h1><p>Prefix full-text search over traces, logs and metric series · all terms must match</p></div></div>
+<form class="ctl" action="/search" method="get" data-auto>
+<div class="grp"><div class="gl">Horizontal</div>{{template "knob" (dict "Name" "range" "Label" "TIME" "Value" .F.Range "Opts" (rangeOpts))}}</div>
+<div class="grp"><div class="gl">Vertical</div>{{template "svcsel" .}}</div>
+<div class="grp grow"><div class="gl">Trigger</div><label class="field wide"><span>FIND</span><input name="q" type="search" value="{{.F.Q}}" placeholder="search everything…"></label><button>SEARCH</button></div>
+</form>
+{{if .Searched}}<div class="sectiontitle">Traces <a href="{{href "/traces" .F}}">{{.TraceN}} matches →</a></div>{{template "traceList" .Traces}}
+<div class="sectiontitle">Logs <a href="{{href "/logs" .F}}">{{.LogN}} matches →</a></div>{{template "logList" .Logs}}
+<div class="sectiontitle">Metric series <a href="{{href "/metrics" .F}}">{{.SeriesN}} matches →</a></div>{{template "seriesList" .Series}}
+{{else}}<div class="empty"><h2>Type a query</h2>Try a service name, trace ID, log text or attribute value. Press <kbd>/</kbd> or <kbd>⌘K</kbd> anywhere for the command palette.</div>{{end}}{{end}}

@@ -1,0 +1,18 @@
+{{define "about"}}<div class="np">
+<button type="button" class="about-x" data-close aria-label="Close">✕</button>
+<div class="np-top"><svg class="np-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16C7 2 11 2 16 16S25 30 30 16"/></svg>
+<div class="np-name"><h2><b>otel</b>oscope</h2><p>OpenTelemetry Oscilloscope</p></div>
+<div class="np-type"><span>Type</span><b>{{.Model}}</b></div></div>
+<dl class="np-grid">
+<div><dt>Serial no.</dt><dd>{{.Serial}}</dd></div><div><dt>Firmware</dt><dd class="ver">{{.Version}}</dd></div>
+<div><dt>Commit</dt><dd>{{.Commit}}</dd></div><div><dt>Mfg. date</dt><dd>{{.Built}}</dd></div>
+<div><dt>Channels</dt><dd>3 · TRC MTR LOG</dd></div><div><dt>Input</dt><dd>OTLP/HTTP · JSON, protobuf</dd></div>
+<div><dt>Storage</dt><dd>SQLite {{.SQLite}} · modernc · WAL</dd></div><div><dt>Runtime</dt><dd>Go {{.Go}} · CGO off</dd></div>
+<div><dt>Display</dt><dd>htmx {{.HTMX}}</dd></div><div><dt>Protection</dt><dd>IP00 · loopback by default</dd></div>
+</dl>
+<div class="np-foot">
+<div class="np-maker"><span>Manufacturer</span><b>{{.Author}}</b><em>© {{.Year}}</em></div>
+<div class="np-code"><svg viewBox="0 0 {{.BarW}} 30" preserveAspectRatio="none" role="img" aria-label="Serial {{.Serial}}">{{range .Bars}}<rect x="{{.X}}" width="{{.W}}" height="30"/>{{end}}</svg><span>{{.Model}}-{{.Serial}}</span></div>
+</div>
+<div class="np-marks"><span class="np-syms" aria-hidden="true"><svg viewBox="0 0 24 24" title="Protective earth"><path d="M12 3v8M5 11h14M7.5 15h9M10 19h4"/></svg><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="8" y="8" width="8" height="8"/></svg><svg viewBox="0 0 24 24"><path d="M2 12c3-8 6-8 10 0s7 8 10 0"/></svg></span><span class="np-lic">MIT License</span><a href="/static/NOTICE.txt" target="_blank" rel="noopener" hx-boost="false">Third-party notices ↗</a></div>
+</div>{{end}}

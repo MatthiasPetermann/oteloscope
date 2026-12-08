@@ -1,0 +1,6 @@
+{{define "tv"}}{{with .TV}}<div class="tvkpi">
+<div><small>Spans / s</small><strong>{{seg .SpanRate}}</strong><span>{{.Window}}</span></div>
+<div class="{{if .Failing}}bad{{end}}"><small>Error rate %</small><strong>{{seg .ErrPct}}</strong><span>{{.Failing}} service{{if ne .Failing 1}}s{{end}} failing</span></div>
+<div><small>Logs / s</small><strong>{{seg .LogRate}}</strong><span>{{.Window}}</span></div>
+<div><small>Services active</small><strong>{{seg (print .Active)}}</strong><span>of {{len .Tiles}}</span></div></div>
+<div class="tvgrid">{{range .Tiles}}<a class="tvtile{{if .Failing}} bad{{end}}{{if .Idle}} idle{{end}}" href="/traces?service={{.Name}}"><div class="tvh"><b>{{.Name}}</b>{{if .Failing}}<em>{{.Errs}} ERR</em>{{end}}</div><div class="tvn"><strong>{{.Spans}}</strong><span>spans · {{.Rate}} · {{.Logs}} logs</span></div><svg viewBox="0 0 30 12" preserveAspectRatio="none" aria-hidden="true">{{range .Bars}}<rect class="b" x="{{.X}}" y="{{.Y}}" width=".74" height="{{.H}}"/>{{if .EH}}<rect class="e" x="{{.X}}" y="{{.EY}}" width=".74" height="{{.EH}}"/>{{end}}{{end}}</svg></a>{{else}}<div class="empty"><h2>No services yet</h2>Send OTLP/HTTP to this port.</div>{{end}}</div>{{end}}{{end}}

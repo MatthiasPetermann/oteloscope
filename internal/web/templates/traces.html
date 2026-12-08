@@ -1,0 +1,8 @@
+{{define "traces"}}<div class="heading"><div><div class="tags"><span class="tag ch1">CH1</span><span class="tag">Traces</span></div><h1>Traces</h1><p>Grouped by trace ID · search covers span names, services, attributes and IDs</p></div></div>
+{{template "timeline" .A}}
+<form class="ctl" data-auto action="/traces" method="get">{{if .F.From}}<input type="hidden" name="from" value="{{.F.From}}">{{end}}{{if .F.To}}<input type="hidden" name="to" value="{{.F.To}}">{{end}}
+<div class="grp"><div class="gl">Horizontal</div>{{template "knob" (dict "Name" "range" "Label" "TIME" "Value" .F.Range "Opts" (rangeOpts))}}</div>
+<div class="grp"><div class="gl">Vertical</div>{{template "svcsel" .}}{{template "bank" (dict "Name" "sort" "Label" "SORT" "Value" .F.Sort "Opts" (opts ":NEW" "slow:SLW" "spans:SPN" "errors:ERR"))}}</div>
+<div class="grp grow"><div class="gl">Trigger</div><label class="field wide"><span>FIND</span><input name="q" type="search" value="{{.F.Q}}" placeholder="name, service, id…"></label>{{template "latch" (dict "Name" "errors" "Label" "FLT ONLY" "On" .F.Errors)}}<button>APPLY</button><a class="reset" href="/traces">Reset</a></div>
+</form>
+{{template "traceList" .Rows}}{{if not .Rows}}<div class="empty"><h2>No matching traces</h2>Change the filter or send spans to /v1/traces.</div>{{else}}{{template "pager" .Pager}}{{end}}{{end}}
